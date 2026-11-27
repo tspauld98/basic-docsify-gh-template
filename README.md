@@ -131,7 +131,7 @@ The following dependencies and plugins are currently configured and included in 
 - [node](https://nodejs.org/en/)
 - [npm](https://www.npmjs.com/)
 - [docsify-cli v4.4.4](https://cli.docsifyjs.org/#/)
-- [docsify v4.13.1](https://docsify.js.org/#/)
+- [docsify v5.1.0](https://docsify.js.org/#/)
 
 ### Plugins
 
@@ -145,7 +145,6 @@ The following dependencies and plugins are currently configured and included in 
 - [docsify-plantuml v1.3.2](https://www.npmjs.com/package/docsify-plantuml)
 - [docsify-sidebarfooter v5.0.6](https://www.npmjs.com/package/@markbattistella/docsify-sidebarfooter)
 - [docsify-tabs v1.6.0](https://www.npmjs.com/package/docsify-tabs)
-- [docsify-themeable v0.9.0](https://www.npmjs.com/package/docsify-themeable)
 - [gitalk v1.8.0](https://www.npmjs.com/package/gitalk)
 
 ## Future Enhancements

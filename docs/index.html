@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <title>Project Documentation Template</title>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
   <meta name="description" content="Description">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
   <link rel="shortcut icon" href="./_media/favicon.ico">
 
-  <!-- Theme: Simple (light + dark) -->
-  <link rel="stylesheet" media="(prefers-color-scheme: light)" href="./_vendors/docsify-themeable-0.9.0/dist/css/theme-simple.css">
-  <link rel="stylesheet" media="(prefers-color-scheme: dark)" href="./_vendors/docsify-themeable-0.9.0/dist/css/theme-simple-dark.css">
+  <!-- Theme: docsify v5 core (light) + core-dark add-on (dark) -->
+  <link rel="stylesheet" href="./_vendors/docsify-5.1.0/dist/themes/core.min.css">
+  <link rel="stylesheet" media="(prefers-color-scheme: dark)" href="./_vendors/docsify-5.1.0/dist/themes/addons/core-dark.min.css">
 
   <!-- Disabled gitalk plugin because it requires the saving a client secret in code which is insecure. -->
   <!-- <link rel="stylesheet" href="./_vendors/gitalk-1.8.0/dist/gitalk.css" /> -->
@@ -22,6 +21,27 @@
     :root {
       /* --theme-hue: 325; */
       --sidebar-width: 20rem;
+      /* v5 core theme defaults the sidebar to the page background;
+         restore the distinct sidebar colors from the previous "simple" theme. */
+      --sidebar-bg: hsl(0 0% 97%);
+      --sidebar-border-color: hsl(0 0% 89%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --sidebar-bg: hsl(201 18% 17%);
+        --sidebar-border-color: hsl(201 18% 25%);
+      }
+    }
+    /* Set on .search (not :root) so it wins over the :root defaults the
+       search plugin injects at runtime. */
+    .sidebar .search {
+      --plugin-search-input-bg: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      /* Keep typed text readable on the white field in dark mode. */
+      .sidebar .search {
+        --plugin-search-input-color: #1f2428;
+      }
     }
     .accordion {
       background: rgba(0, 0, 0, 0.2);
@@ -41,12 +61,16 @@
       float: right;
       margin-top: 1.25%;
     }
-    .footer-text-author > a {
-      color: #fff;
-    }
+    .footer-text-author > a,
     .footer-text-author > a:hover {
-      color: #fff;
-      text-decoration-line: underline;
+      color: var(--theme-color);
+      text-decoration: none;
+    }
+    /* The footer is moved inside main > .content (see moveFooterIntoContent),
+       which is already offset by the sidebar, so drop the sidebar-footer
+       plugin's own sidebar-width margin. */
+    .content > #mb-footer {
+      margin-left: 0;
     }
   </style>
 </head>
@@ -62,6 +86,7 @@
       logo: "_media/logo-gimp.png",
       loadNavbar: false,
       search: {
+        insertAfter: '.app-name',   // v5 defaults to inserting above the logo/name
         depth: 3,
         noData: 'No results!'
       },
@@ -90,14 +115,28 @@
         terms:       false,
         cookies:     false,
         customStyle: "body"
-      }
+      },
+      plugins: [
+        // docsify v5 absolutely positions main > .content, so a footer placed
+        // after #app ends up one viewport down, over the page. Move it into
+        // .content, after the article, so it follows the pagination controls.
+        function moveFooterIntoContent(hook) {
+          hook.doneEach(function () {
+            var footer = document.getElementById('mb-footer');
+            var content = document.querySelector('main > .content');
+            if (footer && content && footer.parentNode !== content) {
+              content.appendChild(footer);
+            }
+          });
+        }
+      ]
     }
   </script>
 
-  <script src="./_vendors/docsify-4.13.1/lib/docsify.js"></script>
-  <script src="./_vendors/docsify-4.13.1/lib/plugins/search.js"></script>
+  <script src="./_vendors/docsify-5.1.0/dist/docsify.js"></script>
+  <script src="./_vendors/docsify-5.1.0/dist/plugins/search.js"></script>
   <!-- Disabled gitalk plugin because it requires the saving a client secret in code which is insecure. -->
-  <!-- <script src="./_vendors/docsify-4.13.1/lib/plugins/gitalk.js"></script> -->
+  <!-- <script src="./_vendors/docsify-5.1.0/dist/plugins/gitalk.js"></script> -->
   <!-- <script src="./_vendors/gitalk-1.8.0/dist/gitalk.js"></script>
   <script>
     const gitalk = new Gitalk({
@@ -110,7 +149,7 @@
       //distractionFreeMode: false  // Facebook-like distraction free mode
     });
   </script> -->
-  <script src="./_vendors/docsify-4.13.1/lib/plugins/zoom-image.js"></script>
+  <script src="./_vendors/docsify-5.1.0/dist/plugins/zoom-image.js"></script>
 
   <script src="./_vendors/docsify-accordion-0.0.3/src/index.js"></script>
   <script src="./_vendors/docsify-copy-code-3.0.0/dist/docsify-copy-code.js"></script>
@@ -129,6 +168,5 @@
   <script src="./_vendors/docsify-plantuml-1.3.2/dist/docsify-plantuml.js"></script>
   <script src="./_vendors/docsify-sidebarfooter-5.0.6/dist/docsify-sidebar.min.js"></script>
   <script src="./_vendors/docsify-tabs-1.6.0/dist/docsify-tabs.js"></script>
-  <script src="./_vendors/docsify-themeable-0.9.0/dist/js/docsify-themeable.js"></script>
 </body>
 </html>
