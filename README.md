@@ -136,15 +136,15 @@ The following dependencies and plugins are currently configured and included in 
 ### Plugins
 
 - [docsify-accordion v0.0.3](https://www.npmjs.com/package/docsify-accordion)
-- [docsify-copy-code v3.0.0](https://www.npmjs.com/package/docsify-copy-code)
+- [docsify-copy-code v3.0.2](https://www.npmjs.com/package/docsify-copy-code)
 - [docsify-mermaid v2.0.1](https://www.npmjs.com/package/docsify-mermaid)
-  - [mermaid v10.6.1](https://mermaid.js.org/intro/)
+  - [mermaid v12.4.0](https://mermaid.js.org/intro/)
 - [docsify-mermaid-zoom v3.0.0](https://www.npmjs.com/package/docsify-mermaid-zoom)
-  - [d3 v7.8.5](https://d3js.org/)
+  - [d3 v7.9.2](https://d3js.org/)
 - [docsify-pagination v2.10.1](https://www.npmjs.com/package/docsify-pagination)
 - [docsify-plantuml v1.3.2](https://www.npmjs.com/package/docsify-plantuml)
-- [docsify-sidebarfooter v5.0.6](https://www.npmjs.com/package/@markbattistella/docsify-sidebarfooter)
-- [docsify-tabs v1.6.0](https://www.npmjs.com/package/docsify-tabs)
+- [docsify-sidebarfooter v2026.5.9](https://www.npmjs.com/package/@markbattistella/docsify-sidebarfooter)
+- [docsify-tabs v1.6.3](https://www.npmjs.com/package/docsify-tabs)
 - [gitalk v1.8.0](https://www.npmjs.com/package/gitalk)
 
 ## Future Enhancements
