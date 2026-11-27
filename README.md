@@ -130,7 +130,7 @@ The following dependencies and plugins are currently configured and included in 
 
 - [node](https://nodejs.org/en/)
 - [npm](https://www.npmjs.com/)
-- [docsify-cli v4.4.4](https://cli.docsifyjs.org/#/)
+- [docsify-cli v5.0.0](https://cli.docsifyjs.org/#/)
 - [docsify v5.1.0](https://docsify.js.org/#/)
 
 ### Plugins
